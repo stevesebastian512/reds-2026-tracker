@@ -1,0 +1,19 @@
+{
+  "name": "reds-2026-tracker",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^5.2.7",
+    "astro": "^6.1.8",
+    "nes.css": "^2.3.0"
+  }
+}

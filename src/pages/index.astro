@@ -1,0 +1,148 @@
+---
+import Base from "../layouts/Base.astro";
+
+// PLACEHOLDER DATA — real MLB Stats API integration comes in the execution phase.
+const scoreboard = {
+  record: "12-8",
+  gb: "1.5",
+  rs: "72",
+  ra: "55",
+  rd: "+17",
+  streak: "W3",
+};
+
+const lastGame = {
+  gamePk: 778000,
+  opponent: "STL",
+  home: true,
+  innings: [1, 0, 2, 0, 1, 0, 0, 3, 0],
+  oppInnings: [0, 0, 1, 0, 0, 2, 0, 0, 0],
+  runs: 7,
+  oppRuns: 3,
+  hits: 11,
+  oppHits: 7,
+  errors: 0,
+  oppErrors: 1,
+};
+
+const standings = [
+  { team: "Cubs", w: 14, l: 6, gb: "—", l10: "7-3" },
+  { team: "Reds", w: 12, l: 8, gb: "1.5", l10: "6-4", isReds: true },
+  { team: "Brewers", w: 11, l: 9, gb: "2.5", l10: "5-5" },
+  { team: "Cardinals", w: 9, l: 11, gb: "4.5", l10: "4-6" },
+  { team: "Pirates", w: 7, l: 13, gb: "6.5", l10: "3-7" },
+];
+
+const hitters = [
+  { name: "E. De La Cruz", avg: ".310", hr: 6, rbi: 18, ops: ".987", id: 672770 },
+  { name: "T. Friedl", avg: ".289", hr: 3, rbi: 12, ops: ".842", id: 670770 },
+  { name: "S. Steer", avg: ".275", hr: 5, rbi: 15, ops: ".811", id: 668975 },
+];
+
+const pitchers = [
+  { name: "H. Greene", wl: "3-1", era: "2.45", whip: "1.02", k: 28, id: 668881 },
+  { name: "N. Lodolo", wl: "2-2", era: "3.12", whip: "1.18", k: 24, id: 666159 },
+  { name: "A. Abbott", wl: "2-0", era: "2.71", whip: "1.09", k: 21, id: 671096 },
+];
+
+const streak = ["W", "W", "W", "L", "W", "L", "W", "W", "L", "W"];
+---
+
+<Base>
+  <div class="placeholder-banner">
+    ⚠ PLACEHOLDER VIEW — dummy data; MLB Stats API integration pending
+  </div>
+
+  <section class="scoreboard">
+    <div class="cell"><div class="label">REDS</div><div class="digit">{scoreboard.record}</div></div>
+    <div class="cell"><div class="label">GB</div><div class="digit">{scoreboard.gb}</div></div>
+    <div class="cell"><div class="label">RS</div><div class="digit">{scoreboard.rs}</div></div>
+    <div class="cell"><div class="label">RA</div><div class="digit">{scoreboard.ra}</div></div>
+    <div class="cell"><div class="label">RD</div><div class="digit">{scoreboard.rd}</div></div>
+    <div class="cell"><div class="label">STRK</div><div class="digit">{scoreboard.streak}</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>LAST GAME — REDS {lastGame.runs}, {lastGame.opponent} {lastGame.oppRuns}</h2>
+    <table class="nes-table is-dark is-bordered" style="width: 100%; font-size: 10px;">
+      <thead>
+        <tr>
+          <th>TEAM</th>
+          <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th>
+          <th>R</th><th>H</th><th>E</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{lastGame.opponent}</td>
+          {lastGame.oppInnings.map((r) => <td>{r}</td>)}
+          <td>{lastGame.oppRuns}</td><td>{lastGame.oppHits}</td><td>{lastGame.oppErrors}</td>
+        </tr>
+        <tr>
+          <td>CIN</td>
+          {lastGame.innings.map((r) => <td>{r}</td>)}
+          <td>{lastGame.runs}</td><td>{lastGame.hits}</td><td>{lastGame.errors}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 12px; font-size: 10px;">
+      <a href={`https://www.mlb.com/gameday/${lastGame.gamePk}/final/box`} target="_blank" rel="noopener" style="color: var(--scoreboard-digit);">
+        → MLB BOX SCORE
+      </a>
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>LAST 10</h2>
+    <div class="streak-dots">
+      {streak.map((r) => <div class={`dot ${r === "W" ? "win" : "loss"}`} />)}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>NL CENTRAL</h2>
+    <div class="grid-standings">
+      <div class="row header">
+        <div>TEAM</div><div>W-L</div><div>GB</div><div>L10</div>
+      </div>
+      {standings.map((t) => (
+        <div class={`row ${t.isReds ? "reds" : ""}`}>
+          <div>{t.team}</div>
+          <div>{t.w}-{t.l}</div>
+          <div>{t.gb}</div>
+          <div>{t.l10}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>TOP HITTERS <span style="color: #888; font-size: 9px;">(SMALL SAMPLE)</span></h2>
+    <div class="player-grid">
+      {hitters.map((h) => (
+        <a href={`https://www.mlb.com/player/${h.id}`} target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">
+          <div class="player-card">
+            <div class="name">{h.name}</div>
+            <div class="stats"><span>AVG {h.avg}</span><span>HR {h.hr}</span></div>
+            <div class="stats"><span>RBI {h.rbi}</span><span>OPS {h.ops}</span></div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>ROTATION <span style="color: #888; font-size: 9px;">(SMALL SAMPLE)</span></h2>
+    <div class="player-grid">
+      {pitchers.map((p) => (
+        <a href={`https://www.mlb.com/player/${p.id}`} target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">
+          <div class="player-card">
+            <div class="name">{p.name}</div>
+            <div class="stats"><span>{p.wl}</span><span>ERA {p.era}</span></div>
+            <div class="stats"><span>WHIP {p.whip}</span><span>K {p.k}</span></div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,29 @@
+---
+import "nes.css/css/nes.min.css";
+import "@fontsource/press-start-2p";
+import "../styles/theme.css";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Reds 2026 Tracker" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main class="dashboard">
+      <slot />
+    </main>
+    <footer class="attribution">
+      Data © MLBAM — individual fan use; not affiliated with MLB
+    </footer>
+  </body>
+</html>
