@@ -1,0 +1,74 @@
+---
+// 1987 Topps-style player card. Wood-grain border frames a cream interior
+// with a team-color city ribbon at the top, a photo slot in the middle,
+// and a bold Anton name block plus stat grid at the bottom. Player art
+// can be dropped into /players/{playerId}.png; falls back to a silhouette
+// placeholder when missing, similar to the TeamBadge pattern.
+import WoodCard from "./WoodCard.astro";
+
+interface Props {
+  name: string;
+  city?: string;
+  team?: string;
+  position?: string;
+  playerId: number;
+  stats: Array<{ label: string; value: string | number }>;
+}
+
+const {
+  name,
+  city = "Cincinnati",
+  team = "CIN",
+  position = "",
+  playerId,
+  stats,
+} = Astro.props;
+
+const palette: Record<string, { primary: string; accent: string }> = {
+  CIN: { primary: "#c6011f", accent: "#ffffff" },
+  STL: { primary: "#c41e3a", accent: "#fedb00" },
+  CHC: { primary: "#0e3386", accent: "#ffffff" },
+  MIL: { primary: "#12284b", accent: "#ffc52f" },
+  PIT: { primary: "#27251f", accent: "#fdb827" },
+};
+const c = palette[team.toUpperCase()] ?? { primary: "#c6011f", accent: "#ffffff" };
+---
+
+<a
+  class="player-card"
+  href={`https://www.mlb.com/player/${playerId}`}
+  target="_blank"
+  rel="noopener"
+>
+  <WoodCard>
+    <div class="city-ribbon" style={`--card-primary: ${c.primary};`}>
+      <span class="city">{city}</span>
+      {position && <span class="position">{position}</span>}
+    </div>
+
+    <div class="photo-slot">
+      <!-- Drop /players/{playerId}.png into public/players/ to replace. -->
+      <img
+        src={`/players/${playerId}.png`}
+        alt={`${name} portrait`}
+        width="120"
+        height="120"
+        style="image-rendering: pixelated; display: none;"
+        onload="this.style.display='block';this.nextElementSibling.style.display='none'"
+      />
+      <span class="silhouette">⚾</span>
+    </div>
+
+    <div class="card-bottom">
+      <div class="name">{name}</div>
+      <div class="stats">
+        {stats.map((s) => (
+          <>
+            <span class="stat-label">{s.label}</span>
+            <span class="stat-value">{s.value}</span>
+          </>
+        ))}
+      </div>
+    </div>
+  </WoodCard>
+</a>

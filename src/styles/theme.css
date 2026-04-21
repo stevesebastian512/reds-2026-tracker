@@ -1,125 +1,396 @@
+/* 1987 Topps aesthetic — faux wood-grain borders framing cream card
+   interiors, team-color city ribbons at the top, large condensed block
+   caps for player names. Warm, restrained, classic. */
+
 :root {
-  --reds-red: #c6011f;
-  --field-green: #2d5a2d;
-  --dirt: #8b5a3c;
-  --scoreboard-bg: #0a0a0a;
-  --scoreboard-digit: #ffb200;
-  --scoreboard-label: #e8e8e8;
-  --win: #4ade80;
-  --loss: #f87171;
+  --wood-base: #9c7040;
+  --wood-mid: #7a5528;
+  --wood-dark: #5a3c17;
+  --wood-light: #c69968;
+  --wood-accent: #4a2f12;
+
+  --card-interior: #fcf6e4;
+  --card-paper: #fffdf2;
+  --card-shadow: rgba(0, 0, 0, 0.35);
+
+  --ink: #1a1612;
+  --rule: #2a231a;
+
+  --team-red: #c6011f;
+  --team-blue: #0e3386;
+  --topps-red: #ce2027;
+
+  --accent-green: #2f6a3a;
+  --accent-gold: #d6a43b;
+
+  --win: #3a7d42;
+  --loss: #b02a2a;
+
+  --bg-mat: #0f1f1a;
+  --bg-mat-highlight: #16312a;
 }
+
+/* ------------------------------------------------------------------ */
+/* Base page — dark felt backdrop like a card-collector's mat         */
+/* ------------------------------------------------------------------ */
 
 html,
 body {
   margin: 0;
   padding: 0;
-  font-family: "Press Start 2P", monospace;
-  background: var(--field-green);
-  color: #fff;
+  font-family: "Roboto Slab", "Georgia", serif;
+  color: var(--ink);
+  background: var(--bg-mat);
   min-height: 100vh;
 }
 
 body {
   background-image:
+    /* subtle cross-hatch felt texture */
     repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.12) 0px,
-      rgba(0, 0, 0, 0.12) 1px,
+      45deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
       transparent 1px,
-      transparent 3px
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.04) 0px,
+      rgba(0, 0, 0, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(
+      ellipse at top,
+      var(--bg-mat-highlight) 0%,
+      var(--bg-mat) 70%
     );
 }
 
 .dashboard {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 28px 24px;
   display: grid;
   gap: 24px;
 }
 
-.scoreboard {
-  background: var(--scoreboard-bg);
-  border: 4px solid #000;
+/* ------------------------------------------------------------------ */
+/* WOOD CARD — the universal 1987 Topps frame                         */
+/* ------------------------------------------------------------------ */
+
+.wood-card {
+  --wood-border: 18px;
+  position: relative;
+  padding: var(--wood-border);
+  background-color: var(--wood-base);
+  background-image:
+    /* fine vertical grain lines */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(0, 0, 0, 0.14) 1px,
+      transparent 2px,
+      rgba(255, 255, 255, 0.08) 3px,
+      transparent 4px,
+      rgba(0, 0, 0, 0.08) 5px,
+      transparent 6px
+    ),
+    /* mid-scale grain bands */
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.18) 2%,
+      rgba(0, 0, 0, 0) 4%,
+      rgba(255, 255, 255, 0.06) 8%,
+      rgba(0, 0, 0, 0) 12%
+    ),
+    /* broad color variation */
+    linear-gradient(
+      90deg,
+      var(--wood-dark) 0%,
+      var(--wood-base) 15%,
+      var(--wood-light) 35%,
+      var(--wood-base) 55%,
+      var(--wood-mid) 75%,
+      var(--wood-base) 90%,
+      var(--wood-dark) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    4px 4px 0 rgba(0, 0, 0, 0.45),
+    0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.wood-card-inner {
+  background: var(--card-interior);
+  border: 1px solid var(--rule);
   padding: 20px;
+  position: relative;
+}
+
+.wood-card.tight .wood-card-inner {
+  padding: 12px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Section header — team-color ribbon tab on top of card              */
+/* ------------------------------------------------------------------ */
+
+.section-ribbon {
+  display: inline-block;
+  background: var(--team-red);
+  color: #fff;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  margin: -32px 0 16px -8px;
+  border: 2px solid var(--rule);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+  transform: rotate(-1deg);
+}
+
+.section-ribbon.blue {
+  background: var(--team-blue);
+}
+
+.section-ribbon.green {
+  background: var(--accent-green);
+}
+
+.section-ribbon-note {
+  display: inline-block;
+  font-family: "Roboto Slab", serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--wood-dark);
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+/* ------------------------------------------------------------------ */
+/* Site header — the "hero" card                                      */
+/* ------------------------------------------------------------------ */
+
+.site-header .wood-card-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 24px;
+}
+
+.topps-mark {
+  display: inline-block;
+  background: var(--topps-red);
+  color: #fff;
+  font-family: "Roboto Slab", serif;
+  font-weight: 900;
+  font-size: 20px;
+  padding: 4px 12px;
+  border: 2px solid var(--rule);
+  letter-spacing: 1px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.topps-mark sup {
+  font-size: 9px;
+  vertical-align: super;
+}
+
+.hero-wordmark {
+  text-align: center;
+  line-height: 0.9;
+}
+
+.hero-wordmark .city {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 8px;
+  color: var(--team-red);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.hero-wordmark .title {
+  display: block;
+  font-family: "Anton", "Oswald", "Impact", sans-serif;
+  font-weight: 400;
+  font-size: 88px;
+  letter-spacing: 4px;
+  color: var(--ink);
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+.hero-wordmark .subtitle {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 6px;
+  color: var(--wood-dark);
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.year-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-paper);
+  color: var(--ink);
+  font-family: "Anton", sans-serif;
+  font-size: 36px;
+  letter-spacing: 2px;
+  padding: 10px 14px;
+  border: 2px solid var(--rule);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/* Scoreboard — six cells in one wood card                            */
+/* ------------------------------------------------------------------ */
+
+.scoreboard .wood-card-inner {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-  text-align: center;
+  gap: 0;
+  padding: 0;
 }
 
 .scoreboard .cell {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding: 16px 12px 14px;
+  text-align: center;
+  border-right: 1px solid var(--rule);
+  background: var(--card-paper);
+}
+
+.scoreboard .cell:last-child {
+  border-right: none;
 }
 
 .scoreboard .label {
-  font-size: 10px;
-  color: var(--scoreboard-label);
-  letter-spacing: 2px;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: var(--team-red);
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
 .scoreboard .digit {
-  font-size: 32px;
-  color: var(--scoreboard-digit);
-  text-shadow: 0 0 8px rgba(255, 178, 0, 0.5);
+  font-family: "Anton", "Oswald", sans-serif;
+  font-size: 40px;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: 1px;
 }
 
-.panel {
-  background: #000;
-  border: 4px solid var(--reds-red);
-  padding: 20px;
+/* ------------------------------------------------------------------ */
+/* Boxscore table                                                     */
+/* ------------------------------------------------------------------ */
+
+.boxscore-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Roboto Slab", serif;
 }
 
-.panel h2 {
-  margin: 0 0 16px 0;
-  font-size: 16px;
-  color: var(--reds-red);
+.boxscore-table th {
+  background: var(--ink);
+  color: var(--card-paper);
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 8px 6px;
+  text-align: center;
+  border: 1px solid var(--rule);
 }
 
-.grid-standings {
-  display: grid;
-  grid-template-columns: 1fr repeat(3, 80px);
-  gap: 8px;
-  font-size: 12px;
+.boxscore-table th:first-child {
+  text-align: left;
+  padding-left: 14px;
 }
 
-.grid-standings .row {
-  display: contents;
+.boxscore-table td {
+  background: var(--card-paper);
+  padding: 10px 6px;
+  text-align: center;
+  font-family: "Roboto Slab", serif;
+  font-weight: 700;
+  font-size: 15px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
 }
 
-.grid-standings .row > * {
-  padding: 8px;
-  background: #1a1a1a;
+.boxscore-table td:first-child {
+  text-align: left;
+  padding-left: 14px;
+  background: var(--card-interior);
 }
 
-.grid-standings .row.header > * {
-  background: var(--reds-red);
-  color: #fff;
-  font-size: 10px;
+.boxscore-table td.run,
+.boxscore-table td.hit,
+.boxscore-table td.err {
+  background: var(--accent-gold);
+  color: var(--ink);
+  font-family: "Anton", sans-serif;
+  font-size: 18px;
 }
 
-.grid-standings .row.reds > * {
-  background: var(--reds-red);
-  color: #fff;
-}
-
-.grid-standings .team-cell {
-  display: flex;
+.mlb-link {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  margin-top: 14px;
+  background: var(--team-blue);
+  color: #fff;
+  padding: 8px 14px;
+  text-decoration: none;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 12px;
+  text-transform: uppercase;
+  border: 2px solid var(--rule);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
 }
+
+.mlb-link:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/* Streak dots                                                        */
+/* ------------------------------------------------------------------ */
 
 .streak-dots {
   display: flex;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
 .streak-dots .dot {
-  width: 16px;
-  height: 16px;
-  border: 2px solid #000;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--rule);
+  font-family: "Anton", sans-serif;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
 }
 
 .streak-dots .dot.win {
@@ -130,46 +401,238 @@ body {
   background: var(--loss);
 }
 
+/* ------------------------------------------------------------------ */
+/* Standings — ledger table inside a wood card                        */
+/* ------------------------------------------------------------------ */
+
+.grid-standings {
+  display: grid;
+  grid-template-columns: 1fr 80px 80px 90px;
+  font-family: "Roboto Slab", serif;
+}
+
+.grid-standings .row {
+  display: contents;
+}
+
+.grid-standings .row > * {
+  background: var(--card-paper);
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.grid-standings .row.header > * {
+  background: var(--ink);
+  color: var(--card-paper);
+  font-family: "Oswald", sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.grid-standings .row.header > :first-child {
+  text-align: left;
+}
+
+.grid-standings .row.reds > * {
+  background: var(--team-red);
+  color: #fff;
+}
+
+.grid-standings .team-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.grid-standings .row > :nth-child(n + 2) {
+  text-align: center;
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Player cards — 1987 Topps: wood border, city ribbon, name block    */
+/* ------------------------------------------------------------------ */
+
 .player-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  font-size: 11px;
+  gap: 20px;
 }
 
 .player-card {
-  background: #1a1a1a;
-  padding: 12px;
-  border: 2px solid #333;
+  --wood-border: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+}
+
+.player-card .wood-card-inner {
+  padding: 0;
   display: grid;
-  gap: 6px;
+  grid-template-rows: auto 1fr auto;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+/* Top: city ribbon with team color */
+.player-card .city-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-primary, var(--team-red));
+  color: #fff;
+  padding: 6px 12px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.player-card .city-ribbon .city {
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.player-card .city-ribbon .position {
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  background: var(--card-paper);
+  color: var(--ink);
+  padding: 2px 8px;
+  border: 1.5px solid var(--rule);
+}
+
+/* Middle: photo slot or pixel portrait (placeholder for now) */
+.player-card .photo-slot {
+  background:
+    /* subtle diagonal lines like old halftone */
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      180deg,
+      var(--card-paper) 0%,
+      var(--card-interior) 100%
+    );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Oswald", sans-serif;
+  color: rgba(0, 0, 0, 0.25);
+  font-size: 11px;
+  letter-spacing: 3px;
+  padding: 18px 0;
+}
+
+.player-card .photo-slot .silhouette {
+  font-size: 48px;
+  line-height: 1;
+}
+
+/* Bottom: name block + mini stats */
+.player-card .card-bottom {
+  background: var(--card-paper);
+  border-top: 2px solid var(--rule);
+  padding: 10px 14px 12px;
 }
 
 .player-card .name {
-  color: var(--scoreboard-digit);
-  font-size: 10px;
+  font-family: "Anton", "Oswald", sans-serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 8px;
 }
 
 .player-card .stats {
-  display: flex;
-  justify-content: space-between;
-  color: #ccc;
-  font-size: 9px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 14px;
+  font-family: "Roboto Slab", serif;
+  font-size: 11px;
 }
+
+.player-card .stats .stat-label {
+  color: var(--team-red);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.player-card .stats .stat-value {
+  color: var(--ink);
+  font-family: "Anton", sans-serif;
+  font-size: 13px;
+  text-align: right;
+}
+
+.player-card:hover .wood-card-inner {
+  transform: translate(1px, 1px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Placeholder banner                                                  */
+/* ------------------------------------------------------------------ */
+
+.placeholder-banner {
+  background: var(--accent-gold);
+  color: var(--ink);
+  padding: 10px 14px;
+  text-align: center;
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: 2px solid var(--rule);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer                                                              */
+/* ------------------------------------------------------------------ */
 
 .attribution {
   text-align: center;
-  font-size: 8px;
-  color: rgba(255, 255, 255, 0.6);
-  padding: 20px;
-  margin-top: 24px;
+  padding: 24px 20px;
+  margin-top: 20px;
 }
 
-.placeholder-banner {
-  background: #ffb200;
-  color: #000;
-  padding: 12px;
-  text-align: center;
-  font-size: 10px;
-  border: 4px solid #000;
+.footer-stamp {
+  display: inline-block;
+  background: var(--card-paper);
+  color: var(--ink);
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border: 2px solid var(--rule);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.attribution .fine {
+  display: block;
+  margin-top: 14px;
+  font-family: "Roboto Slab", serif;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.5px;
+  font-style: italic;
 }

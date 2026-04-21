@@ -1,0 +1,20 @@
+---
+// The universal 1987 Topps card frame. A wood-grain outer border wrapping
+// a cream interior. All site panels, the header, and the scoreboard use
+// this component to ensure a consistent card-collection feel.
+
+interface Props {
+  class?: string;
+  tight?: boolean;
+  innerClass?: string;
+}
+
+const { class: className = "", tight = false, innerClass = "" } = Astro.props;
+const outerClass = ["wood-card", tight ? "tight" : "", className].filter(Boolean).join(" ");
+---
+
+<div class={outerClass}>
+  <div class={`wood-card-inner ${innerClass}`}>
+    <slot />
+  </div>
+</div>
