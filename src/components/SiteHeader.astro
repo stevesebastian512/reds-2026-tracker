@@ -1,0 +1,61 @@
+---
+// Site header — echoes the 1982 Topps box front.
+// Left: topps-logo chip. Center: huge BASEBALL-style wordmark over baseball
+// graphic. Right: price-tag-style "2026" chip.
+import BaseballHero from "./BaseballHero.astro";
+---
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div>
+      <span class="topps-mark">topps<sup>®</sup></span>
+    </div>
+
+    <div class="wordmark-lockup">
+      <div class="baseball-frame">
+        <div class="ball-bg">
+          <BaseballHero size={260} />
+        </div>
+        <div class="wordmark">
+          <span class="title">REDS</span>
+          <span class="subtitle">The 2026 Season!</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="price-tag">
+        '26
+      </div>
+    </div>
+  </div>
+
+  <div class="tagline-strip">
+    Picture Cards · Dashboard · The Real One!
+  </div>
+</header>
+
+<style>
+  .wordmark-lockup {
+    display: flex;
+    justify-content: center;
+  }
+  .baseball-frame {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-height: 180px;
+  }
+  .ball-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+  }
+  .baseball-frame .wordmark {
+    position: relative;
+    z-index: 1;
+  }
+</style>

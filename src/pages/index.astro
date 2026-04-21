@@ -1,7 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import TeamBadge from "../components/TeamBadge.astro";
 import TeamPennant from "../components/TeamPennant.astro";
+import PlayerCard from "../components/PlayerCard.astro";
 
 // PLACEHOLDER DATA — real MLB Stats API integration comes in the execution phase.
 const scoreboard = {
@@ -16,7 +18,6 @@ const scoreboard = {
 const lastGame = {
   gamePk: 778000,
   opponent: "STL",
-  home: true,
   innings: [1, 0, 2, 0, 1, 0, 0, 3, 0],
   oppInnings: [0, 0, 1, 0, 0, 2, 0, 0, 0],
   runs: 7,
@@ -36,37 +37,44 @@ const standings = [
 ];
 
 const hitters = [
-  { name: "E. De La Cruz", avg: ".310", hr: 6, rbi: 18, ops: ".987", id: 672770 },
-  { name: "T. Friedl", avg: ".289", hr: 3, rbi: 12, ops: ".842", id: 670770 },
-  { name: "S. Steer", avg: ".275", hr: 5, rbi: 15, ops: ".811", id: 668975 },
+  { name: "Elly De La Cruz", position: "SS", avg: ".310", hr: 6, rbi: 18, ops: ".987", id: 672770 },
+  { name: "TJ Friedl", position: "CF", avg: ".289", hr: 3, rbi: 12, ops: ".842", id: 670770 },
+  { name: "Spencer Steer", position: "1B", avg: ".275", hr: 5, rbi: 15, ops: ".811", id: 668975 },
 ];
 
 const pitchers = [
-  { name: "H. Greene", wl: "3-1", era: "2.45", whip: "1.02", k: 28, id: 668881 },
-  { name: "N. Lodolo", wl: "2-2", era: "3.12", whip: "1.18", k: 24, id: 666159 },
-  { name: "A. Abbott", wl: "2-0", era: "2.71", whip: "1.09", k: 21, id: 671096 },
+  { name: "Hunter Greene", position: "SP", wl: "3-1", era: "2.45", whip: "1.02", k: 28, id: 668881 },
+  { name: "Nick Lodolo", position: "SP", wl: "2-2", era: "3.12", whip: "1.18", k: 24, id: 666159 },
+  { name: "Andrew Abbott", position: "SP", wl: "2-0", era: "2.71", whip: "1.09", k: 21, id: 671096 },
 ];
 
 const streak = ["W", "W", "W", "L", "W", "L", "W", "W", "L", "W"];
 ---
 
 <Base>
+  <SiteHeader />
+
   <div class="placeholder-banner">
-    ⚠ PLACEHOLDER VIEW — dummy data; MLB Stats API integration pending
+    ⚠ PLACEHOLDER VIEW · DUMMY DATA · MLB STATS API INTEGRATION PENDING
   </div>
 
+  <!-- Scoreboard -->
   <section class="scoreboard">
-    <div class="cell"><div class="label">REDS</div><div class="digit">{scoreboard.record}</div></div>
+    <div class="cell"><div class="label">RECORD</div><div class="digit">{scoreboard.record}</div></div>
     <div class="cell"><div class="label">GB</div><div class="digit">{scoreboard.gb}</div></div>
     <div class="cell"><div class="label">RS</div><div class="digit">{scoreboard.rs}</div></div>
     <div class="cell"><div class="label">RA</div><div class="digit">{scoreboard.ra}</div></div>
-    <div class="cell"><div class="label">RD</div><div class="digit">{scoreboard.rd}</div></div>
-    <div class="cell"><div class="label">STRK</div><div class="digit">{scoreboard.streak}</div></div>
+    <div class="cell"><div class="label">RUN DIFF</div><div class="digit">{scoreboard.rd}</div></div>
+    <div class="cell"><div class="label">STREAK</div><div class="digit">{scoreboard.streak}</div></div>
   </section>
 
+  <!-- Last Game -->
   <section class="panel">
-    <h2>LAST GAME — REDS {lastGame.runs}, {lastGame.opponent} {lastGame.oppRuns}</h2>
-    <table class="nes-table is-dark is-bordered" style="width: 100%; font-size: 10px;">
+    <div class="panel-header">
+      <h2>LAST GAME</h2>
+      <span class="note">Reds win!</span>
+    </div>
+    <table class="boxscore-table">
       <thead>
         <tr>
           <th>TEAM</th>
@@ -76,33 +84,43 @@ const streak = ["W", "W", "W", "L", "W", "L", "W", "W", "L", "W"];
       </thead>
       <tbody>
         <tr>
-          <td><TeamBadge team={lastGame.opponent} size={28} /></td>
+          <td><TeamBadge team={lastGame.opponent} size={32} /></td>
           {lastGame.oppInnings.map((r) => <td>{r}</td>)}
-          <td>{lastGame.oppRuns}</td><td>{lastGame.oppHits}</td><td>{lastGame.oppErrors}</td>
+          <td class="run">{lastGame.oppRuns}</td>
+          <td class="hit">{lastGame.oppHits}</td>
+          <td class="err">{lastGame.oppErrors}</td>
         </tr>
         <tr>
-          <td><TeamBadge team="CIN" size={28} /></td>
+          <td><TeamBadge team="CIN" size={32} /></td>
           {lastGame.innings.map((r) => <td>{r}</td>)}
-          <td>{lastGame.runs}</td><td>{lastGame.hits}</td><td>{lastGame.errors}</td>
+          <td class="run">{lastGame.runs}</td>
+          <td class="hit">{lastGame.hits}</td>
+          <td class="err">{lastGame.errors}</td>
         </tr>
       </tbody>
     </table>
-    <p style="margin-top: 12px; font-size: 10px;">
-      <a href={`https://www.mlb.com/gameday/${lastGame.gamePk}/final/box`} target="_blank" rel="noopener" style="color: var(--scoreboard-digit);">
-        → MLB BOX SCORE
-      </a>
-    </p>
+    <a class="mlb-link" href={`https://www.mlb.com/gameday/${lastGame.gamePk}/final/box`} target="_blank" rel="noopener">
+      → FULL BOX SCORE
+    </a>
   </section>
 
-  <section class="panel">
-    <h2>LAST 10</h2>
+  <!-- Streak -->
+  <section class="panel blue">
+    <div class="panel-header">
+      <h2>LAST 10</h2>
+      <span class="note">On a roll!</span>
+    </div>
     <div class="streak-dots">
-      {streak.map((r) => <div class={`dot ${r === "W" ? "win" : "loss"}`} />)}
+      {streak.map((r) => <div class={`dot ${r === "W" ? "win" : "loss"}`}>{r}</div>)}
     </div>
   </section>
 
+  <!-- NL Central -->
   <section class="panel">
-    <h2>NL CENTRAL</h2>
+    <div class="panel-header">
+      <h2>NL CENTRAL</h2>
+      <span class="note">as of today</span>
+    </div>
     <div class="grid-standings">
       <div class="row header">
         <div>TEAM</div><div>W-L</div><div>GB</div><div>L10</div>
@@ -110,7 +128,7 @@ const streak = ["W", "W", "W", "L", "W", "L", "W", "W", "L", "W"];
       {standings.map((t) => (
         <div class={`row ${t.isReds ? "reds" : ""}`}>
           <div class="team-cell">
-            <TeamPennant team={t.team} size={32} />
+            <TeamPennant team={t.team} size={36} />
             <span>{t.team}</span>
           </div>
           <div>{t.w}-{t.l}</div>
@@ -121,32 +139,50 @@ const streak = ["W", "W", "W", "L", "W", "L", "W", "W", "L", "W"];
     </div>
   </section>
 
+  <!-- Top Hitters -->
   <section class="panel">
-    <h2>TOP HITTERS <span style="color: #888; font-size: 9px;">(SMALL SAMPLE)</span></h2>
+    <div class="panel-header">
+      <h2>TOP HITTERS</h2>
+      <span class="note">small sample</span>
+    </div>
     <div class="player-grid">
       {hitters.map((h) => (
-        <a href={`https://www.mlb.com/player/${h.id}`} target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">
-          <div class="player-card">
-            <div class="name">{h.name}</div>
-            <div class="stats"><span>AVG {h.avg}</span><span>HR {h.hr}</span></div>
-            <div class="stats"><span>RBI {h.rbi}</span><span>OPS {h.ops}</span></div>
-          </div>
-        </a>
+        <PlayerCard
+          name={h.name}
+          team="CIN"
+          position={h.position}
+          playerId={h.id}
+          stats={[
+            { label: "AVG", value: h.avg },
+            { label: "HR", value: h.hr },
+            { label: "RBI", value: h.rbi },
+            { label: "OPS", value: h.ops },
+          ]}
+        />
       ))}
     </div>
   </section>
 
-  <section class="panel">
-    <h2>ROTATION <span style="color: #888; font-size: 9px;">(SMALL SAMPLE)</span></h2>
+  <!-- Rotation -->
+  <section class="panel blue">
+    <div class="panel-header">
+      <h2>ROTATION</h2>
+      <span class="note">small sample</span>
+    </div>
     <div class="player-grid">
       {pitchers.map((p) => (
-        <a href={`https://www.mlb.com/player/${p.id}`} target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">
-          <div class="player-card">
-            <div class="name">{p.name}</div>
-            <div class="stats"><span>{p.wl}</span><span>ERA {p.era}</span></div>
-            <div class="stats"><span>WHIP {p.whip}</span><span>K {p.k}</span></div>
-          </div>
-        </a>
+        <PlayerCard
+          name={p.name}
+          team="CIN"
+          position={p.position}
+          playerId={p.id}
+          stats={[
+            { label: "W-L", value: p.wl },
+            { label: "ERA", value: p.era },
+            { label: "WHIP", value: p.whip },
+            { label: "K", value: p.k },
+          ]}
+        />
       ))}
     </div>
   </section>

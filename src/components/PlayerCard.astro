@@ -1,0 +1,44 @@
+---
+// 1982 Topps "hockey-stick" player card.
+// Two angled color stripes down the left side (primary + accent team colors),
+// position indicator in a yellow circle, player name in block caps,
+// stats in a grid below.
+interface Props {
+  name: string;
+  team?: string;
+  position?: string;
+  playerId: number;
+  stats: Array<{ label: string; value: string | number }>;
+}
+
+const { name, team = "CIN", position = "", playerId, stats } = Astro.props;
+
+const palette: Record<string, { primary: string; accent: string }> = {
+  CIN: { primary: "#c6011f", accent: "#1a1a1a" },
+  STL: { primary: "#c41e3a", accent: "#fedb00" },
+  CHC: { primary: "#0e3386", accent: "#cc3433" },
+  MIL: { primary: "#12284b", accent: "#ffc52f" },
+  PIT: { primary: "#27251f", accent: "#fdb827" },
+};
+const c = palette[team.toUpperCase()] ?? { primary: "#c6011f", accent: "#1a1a1a" };
+---
+
+<a
+  class="player-card"
+  href={`https://www.mlb.com/player/${playerId}`}
+  target="_blank"
+  rel="noopener"
+  style={`--card-primary: ${c.primary}; --card-accent: ${c.accent};`}
+>
+  {position && <div class="position">{position}</div>}
+  <div class="name">{name}</div>
+  <div class="team-row">{team.toUpperCase()}</div>
+  <div class="stats">
+    {stats.map((s) => (
+      <>
+        <span class="stat-label">{s.label}</span>
+        <span class="stat-value">{s.value}</span>
+      </>
+    ))}
+  </div>
+</a>
