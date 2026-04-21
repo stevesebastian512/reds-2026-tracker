@@ -1,0 +1,54 @@
+---
+// 8-bit pennant flag. Used in the standings grid to mark each team with
+// its primary color in a stepped-triangle pennant silhouette.
+interface Props {
+  team: string;
+  size?: number;
+}
+
+const { team, size = 36 } = Astro.props;
+
+const palette: Record<string, string> = {
+  CIN: "#c6011f",
+  REDS: "#c6011f",
+  STL: "#c41e3a",
+  CARDINALS: "#c41e3a",
+  CHC: "#0e3386",
+  CUBS: "#0e3386",
+  MIL: "#12284b",
+  BREWERS: "#12284b",
+  PIT: "#fdb827",
+  PIRATES: "#fdb827",
+};
+
+const color = palette[team.toUpperCase()] ?? "#888";
+---
+
+<svg
+  class="team-pennant"
+  width={size}
+  height={size * 0.57}
+  viewBox="0 0 14 8"
+  shape-rendering="crispEdges"
+  aria-label={`${team} pennant`}
+  role="img"
+>
+  <!-- pole -->
+  <rect x="0" y="0" width="1" height="8" fill="#2a2a2a" />
+  <rect x="0" y="0" width="1" height="1" fill="#888" />
+  <!-- pennant body (symmetric stepped triangle pointing right) -->
+  <rect x="1" y="1" width="7" height="1" fill={color} />
+  <rect x="1" y="2" width="10" height="1" fill={color} />
+  <rect x="1" y="3" width="12" height="1" fill={color} />
+  <rect x="1" y="4" width="10" height="1" fill={color} />
+  <rect x="1" y="5" width="7" height="1" fill={color} />
+  <!-- highlight stripe along top edge -->
+  <rect x="1" y="1" width="6" height="1" fill="rgba(255,255,255,0.3)" />
+</svg>
+
+<style>
+  .team-pennant {
+    vertical-align: middle;
+    image-rendering: pixelated;
+  }
+</style>

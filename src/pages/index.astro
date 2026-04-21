@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import TeamBadge from "../components/TeamBadge.astro";
+import TeamPennant from "../components/TeamPennant.astro";
 
 // PLACEHOLDER DATA — real MLB Stats API integration comes in the execution phase.
 const scoreboard = {
@@ -74,12 +76,12 @@ const streak = ["W", "W", "W", "L", "W", "L", "W", "W", "L", "W"];
       </thead>
       <tbody>
         <tr>
-          <td>{lastGame.opponent}</td>
+          <td><TeamBadge team={lastGame.opponent} size={28} /></td>
           {lastGame.oppInnings.map((r) => <td>{r}</td>)}
           <td>{lastGame.oppRuns}</td><td>{lastGame.oppHits}</td><td>{lastGame.oppErrors}</td>
         </tr>
         <tr>
-          <td>CIN</td>
+          <td><TeamBadge team="CIN" size={28} /></td>
           {lastGame.innings.map((r) => <td>{r}</td>)}
           <td>{lastGame.runs}</td><td>{lastGame.hits}</td><td>{lastGame.errors}</td>
         </tr>
@@ -107,7 +109,10 @@ const streak = ["W", "W", "W", "L", "W", "L", "W", "W", "L", "W"];
       </div>
       {standings.map((t) => (
         <div class={`row ${t.isReds ? "reds" : ""}`}>
-          <div>{t.team}</div>
+          <div class="team-cell">
+            <TeamPennant team={t.team} size={32} />
+            <span>{t.team}</span>
+          </div>
           <div>{t.w}-{t.l}</div>
           <div>{t.gb}</div>
           <div>{t.l10}</div>

@@ -105,6 +105,12 @@ body {
   color: #fff;
 }
 
+.grid-standings .team-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .streak-dots {
   display: flex;
   gap: 6px;

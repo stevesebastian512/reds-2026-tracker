@@ -1,0 +1,74 @@
+---
+// 8-bit pixel-cap badge. Renders an original pixel cap (not derived from MLB logos)
+// in the team's primary color, with the team abbreviation overlaid.
+interface Props {
+  team: string;
+  size?: number;
+}
+
+const { team, size = 32 } = Astro.props;
+
+const palette: Record<string, { bg: string; fg: string; accent?: string }> = {
+  CIN: { bg: "#c6011f", fg: "#ffffff" },
+  STL: { bg: "#c41e3a", fg: "#fedb00" },
+  CHC: { bg: "#0e3386", fg: "#cc3433" },
+  MIL: { bg: "#12284b", fg: "#ffc52f" },
+  PIT: { bg: "#27251f", fg: "#fdb827" },
+  // Extras we may encounter when real data arrives
+  LAD: { bg: "#005a9c", fg: "#ffffff" },
+  SF:  { bg: "#fd5a1e", fg: "#27251f" },
+  SD:  { bg: "#2f241d", fg: "#ffc425" },
+  ARI: { bg: "#a71930", fg: "#e3d4ad" },
+  COL: { bg: "#33006f", fg: "#c4ced4" },
+  ATL: { bg: "#ce1141", fg: "#ffffff" },
+  PHI: { bg: "#e81828", fg: "#ffffff" },
+  NYM: { bg: "#002d72", fg: "#ff5910" },
+  WSH: { bg: "#ab0003", fg: "#ffffff" },
+  MIA: { bg: "#00a3e0", fg: "#ef3340" },
+};
+
+const c = palette[team.toUpperCase()] ?? { bg: "#444", fg: "#ffffff" };
+---
+
+<span class="team-badge" style={`--badge-size: ${size}px;`}>
+  <svg
+    width={size}
+    height={size * 0.75}
+    viewBox="0 0 12 9"
+    shape-rendering="crispEdges"
+    aria-label={`${team} cap`}
+    role="img"
+  >
+    <!-- cap crown -->
+    <rect x="2" y="0" width="8" height="1" fill={c.bg} />
+    <rect x="1" y="1" width="10" height="1" fill={c.bg} />
+    <rect x="0" y="2" width="12" height="3" fill={c.bg} />
+    <!-- subtle crown highlight -->
+    <rect x="1" y="1" width="10" height="1" fill="rgba(255,255,255,0.15)" />
+    <!-- brim -->
+    <rect x="0" y="5" width="12" height="1" fill={c.bg} />
+    <rect x="0" y="6" width="12" height="1" fill="rgba(0,0,0,0.5)" />
+  </svg>
+  <span class="team-badge-label" style={`color: ${c.fg}; background: ${c.bg};`}>
+    {team.toUpperCase()}
+  </span>
+</span>
+
+<style>
+  .team-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "Press Start 2P", monospace;
+  }
+  .team-badge svg {
+    flex-shrink: 0;
+    image-rendering: pixelated;
+  }
+  .team-badge-label {
+    font-size: 10px;
+    padding: 3px 6px;
+    border: 2px solid #000;
+    letter-spacing: 1px;
+  }
+</style>
