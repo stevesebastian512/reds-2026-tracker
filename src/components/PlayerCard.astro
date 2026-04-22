@@ -1,0 +1,64 @@
+---
+// 1971 Topps-style player card. Thick black border frames a cream
+// interior: team-color bar at the top with city name and position
+// baseball, a halftone photo slot in the middle, and a cursive
+// Yellowtail player name + stat grid at the bottom.
+import FrameCard from "./FrameCard.astro";
+
+interface Props {
+  name: string;
+  city?: string;
+  team?: string;
+  position?: string;
+  playerId: number;
+  stats: Array<{ label: string; value: string | number }>;
+}
+
+const {
+  name,
+  city = "Cincinnati",
+  team = "CIN",
+  position = "",
+  playerId,
+  stats,
+} = Astro.props;
+
+const palette: Record<string, { primary: string }> = {
+  CIN: { primary: "#c6011f" },
+  STL: { primary: "#c41e3a" },
+  CHC: { primary: "#0e3386" },
+  MIL: { primary: "#12284b" },
+  PIT: { primary: "#27251f" },
+};
+const c = palette[team.toUpperCase()] ?? { primary: "#c6011f" };
+---
+
+<a
+  class="player-card"
+  href={`https://www.mlb.com/player/${playerId}`}
+  target="_blank"
+  rel="noopener"
+>
+  <FrameCard>
+    <div class="team-bar-small" style={`--card-primary: ${c.primary};`}>
+      <span class="city">{city}</span>
+      {position && <span class="position-ball">{position}</span>}
+    </div>
+
+    <div class="photo-slot">
+      <span class="silhouette">⚾</span>
+    </div>
+
+    <div class="card-bottom">
+      <div class="name">{name}</div>
+      <div class="stats">
+        {stats.map((s) => (
+          <>
+            <span class="stat-label">{s.label}</span>
+            <span class="stat-value">{s.value}</span>
+          </>
+        ))}
+      </div>
+    </div>
+  </FrameCard>
+</a>

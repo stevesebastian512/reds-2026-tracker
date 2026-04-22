@@ -1,125 +1,366 @@
+/* 1971 Topps aesthetic — iconic black-bordered cards, cream interiors,
+   team-color bars above the photo, casual-script player names below.
+   Moody, dramatic, newspaper-photograph-serious. */
+
 :root {
-  --reds-red: #c6011f;
-  --field-green: #2d5a2d;
-  --dirt: #8b5a3c;
-  --scoreboard-bg: #0a0a0a;
-  --scoreboard-digit: #ffb200;
-  --scoreboard-label: #e8e8e8;
-  --win: #4ade80;
-  --loss: #f87171;
+  --frame-black: #0e0e0e;
+  --frame-shadow: #050505;
+
+  --card-interior: #f4ecd8;
+  --card-paper: #fbf5e4;
+  --card-edge: #c9bda0;
+
+  --ink: #0e0e0e;
+  --ink-soft: #3a3a3a;
+  --rule: #1a1a1a;
+
+  --team-red: #c6011f;
+  --team-red-dark: #9a001a;
+  --team-blue: #0e3386;
+  --team-gold: #d6a43b;
+
+  --topps-red: #cf0a2c;
+
+  --win: #2f6a3a;
+  --loss: #9a2020;
+
+  /* felt backdrop — museum-case-dark so black card borders pop */
+  --bg-mat: #1c1815;
+  --bg-mat-highlight: #2b2521;
 }
+
+/* ------------------------------------------------------------------ */
+/* Base page — dusty dark leather mat                                  */
+/* ------------------------------------------------------------------ */
 
 html,
 body {
   margin: 0;
   padding: 0;
-  font-family: "Press Start 2P", monospace;
-  background: var(--field-green);
-  color: #fff;
+  font-family: "Roboto Slab", "Georgia", serif;
+  color: var(--ink);
+  background: var(--bg-mat);
   min-height: 100vh;
 }
 
 body {
   background-image:
+    /* crosshatch texture */
     repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.12) 0px,
-      rgba(0, 0, 0, 0.12) 1px,
+      45deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
       transparent 1px,
-      transparent 3px
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.05) 0px,
+      rgba(0, 0, 0, 0.05) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    radial-gradient(
+      ellipse at top,
+      var(--bg-mat-highlight) 0%,
+      var(--bg-mat) 75%
     );
 }
 
 .dashboard {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 28px 24px;
   display: grid;
-  gap: 24px;
+  gap: 22px;
 }
 
-.scoreboard {
-  background: var(--scoreboard-bg);
-  border: 4px solid #000;
+/* ------------------------------------------------------------------ */
+/* FRAME CARD — the universal 1971 black-bordered card                 */
+/* ------------------------------------------------------------------ */
+
+.frame-card {
+  --frame-thickness: 16px;
+  position: relative;
+  padding: var(--frame-thickness);
+  background: var(--frame-black);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 0 1px var(--frame-shadow),
+    6px 6px 0 rgba(0, 0, 0, 0.55),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.frame-card-inner {
+  background: var(--card-interior);
+  background-image:
+    /* faint paper grain */
+    radial-gradient(
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px
+    );
+  background-size: 3px 3px;
+  border: 1px solid var(--card-edge);
   padding: 20px;
+  position: relative;
+}
+
+.frame-card.tight .frame-card-inner {
+  padding: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Section header — team-name bar mimicking 1971 top bar               */
+/* ------------------------------------------------------------------ */
+
+.team-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  background: var(--team-red);
+  color: #fff;
+  padding: 8px 16px;
+  margin: -20px -20px 18px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.team-bar h2 {
+  margin: 0;
+  font-family: "Bebas Neue", "Oswald", sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.team-bar .bar-note {
+  font-family: "Yellowtail", "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: 22px;
+  color: #fff;
+  line-height: 1;
+}
+
+.team-bar.blue {
+  background: var(--team-blue);
+}
+
+.team-bar.black {
+  background: var(--frame-black);
+  color: var(--team-gold);
+}
+
+/* ------------------------------------------------------------------ */
+/* Site header                                                         */
+/* ------------------------------------------------------------------ */
+
+.site-header .frame-card-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 24px;
+}
+
+.topps-mark {
+  display: inline-block;
+  background: var(--topps-red);
+  color: #fff;
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 3px;
+  padding: 3px 12px;
+  border: 1.5px solid var(--rule);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.hero-wordmark {
+  text-align: center;
+  line-height: 1;
+}
+
+.hero-wordmark .city {
+  display: block;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 20px;
+  letter-spacing: 10px;
+  color: var(--team-red);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.hero-wordmark .script-title {
+  display: block;
+  font-family: "Yellowtail", "Brush Script MT", cursive;
+  font-size: 88px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  line-height: 0.9;
+  margin: 4px 0 2px;
+  transform: rotate(-2deg);
+}
+
+.hero-wordmark .subtitle {
+  display: block;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 14px;
+  letter-spacing: 8px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.year-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-paper);
+  color: var(--ink);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 42px;
+  letter-spacing: 3px;
+  padding: 8px 16px 4px;
+  border: 2px solid var(--rule);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Scoreboard — 6 cells in one frame                                   */
+/* ------------------------------------------------------------------ */
+
+.scoreboard .frame-card-inner {
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-  text-align: center;
 }
 
 .scoreboard .cell {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding: 18px 10px 16px;
+  text-align: center;
+  background: var(--card-paper);
+  border-right: 1px solid var(--card-edge);
+}
+
+.scoreboard .cell:last-child {
+  border-right: none;
 }
 
 .scoreboard .label {
-  font-size: 10px;
-  color: var(--scoreboard-label);
-  letter-spacing: 2px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--team-red);
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
 .scoreboard .digit {
-  font-size: 32px;
-  color: var(--scoreboard-digit);
-  text-shadow: 0 0 8px rgba(255, 178, 0, 0.5);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 44px;
+  color: var(--ink);
+  line-height: 0.9;
+  letter-spacing: 1px;
 }
 
-.panel {
-  background: #000;
-  border: 4px solid var(--reds-red);
-  padding: 20px;
+/* ------------------------------------------------------------------ */
+/* Boxscore table                                                      */
+/* ------------------------------------------------------------------ */
+
+.boxscore-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Roboto Slab", serif;
 }
 
-.panel h2 {
-  margin: 0 0 16px 0;
-  font-size: 16px;
-  color: var(--reds-red);
+.boxscore-table th {
+  background: var(--frame-black);
+  color: var(--team-gold);
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 2px;
+  padding: 8px 6px;
+  text-align: center;
+  border: 1px solid var(--rule);
 }
 
-.grid-standings {
-  display: grid;
-  grid-template-columns: 1fr repeat(3, 80px);
-  gap: 8px;
-  font-size: 12px;
+.boxscore-table th:first-child {
+  text-align: left;
+  padding-left: 14px;
 }
 
-.grid-standings .row {
-  display: contents;
+.boxscore-table td {
+  background: var(--card-paper);
+  padding: 10px 6px;
+  text-align: center;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 18px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  letter-spacing: 1px;
 }
 
-.grid-standings .row > * {
-  padding: 8px;
-  background: #1a1a1a;
+.boxscore-table td:first-child {
+  text-align: left;
+  padding-left: 14px;
+  background: var(--card-interior);
+  font-family: "Roboto Slab", serif;
+  font-size: 15px;
+  font-weight: 700;
 }
 
-.grid-standings .row.header > * {
-  background: var(--reds-red);
-  color: #fff;
-  font-size: 10px;
+.boxscore-table td.run,
+.boxscore-table td.hit,
+.boxscore-table td.err {
+  background: var(--team-gold);
+  font-size: 22px;
 }
 
-.grid-standings .row.reds > * {
-  background: var(--reds-red);
-  color: #fff;
-}
-
-.grid-standings .team-cell {
-  display: flex;
+.mlb-link {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  margin-top: 16px;
+  background: var(--frame-black);
+  color: var(--team-gold);
+  padding: 8px 16px;
+  text-decoration: none;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 3px;
+  font-size: 14px;
+  text-transform: uppercase;
+  border: 1.5px solid var(--rule);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
 }
+
+.mlb-link:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Streak dots                                                         */
+/* ------------------------------------------------------------------ */
 
 .streak-dots {
   display: flex;
-  gap: 6px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .streak-dots .dot {
-  width: 16px;
-  height: 16px;
-  border: 2px solid #000;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--rule);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--card-paper);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
 }
 
 .streak-dots .dot.win {
@@ -130,46 +371,240 @@ body {
   background: var(--loss);
 }
 
+/* ------------------------------------------------------------------ */
+/* Standings — newspaper-style table                                   */
+/* ------------------------------------------------------------------ */
+
+.grid-standings {
+  display: grid;
+  grid-template-columns: 1fr 80px 80px 90px;
+  font-family: "Roboto Slab", serif;
+  border: 1px solid var(--rule);
+}
+
+.grid-standings .row {
+  display: contents;
+}
+
+.grid-standings .row > * {
+  background: var(--card-paper);
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.grid-standings .row:last-child > * {
+  border-bottom: none;
+}
+
+.grid-standings .row.header > * {
+  background: var(--frame-black);
+  color: var(--team-gold);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.grid-standings .row.header > :first-child {
+  text-align: left;
+}
+
+.grid-standings .row.reds > * {
+  background: var(--team-red);
+  color: #fff;
+}
+
+.grid-standings .team-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.grid-standings .row > :nth-child(n + 2) {
+  text-align: center;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Player cards — 1971 Topps: black border, team bar, script name     */
+/* ------------------------------------------------------------------ */
+
 .player-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  font-size: 11px;
+  gap: 18px;
 }
 
 .player-card {
-  background: #1a1a1a;
-  padding: 12px;
-  border: 2px solid #333;
+  --frame-thickness: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+}
+
+.player-card .frame-card-inner {
+  padding: 0;
   display: grid;
-  gap: 6px;
+  grid-template-rows: auto 1fr auto;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+/* Top: team-color bar with city name + position baseball */
+.player-card .team-bar-small {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-primary, var(--team-red));
+  color: #fff;
+  padding: 6px 12px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.player-card .team-bar-small .city {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.player-card .team-bar-small .position-ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--card-paper);
+  color: var(--ink);
+  border: 2px solid var(--rule);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  box-shadow: inset 0 0 0 2px rgba(198, 1, 31, 0.15);
+}
+
+/* Middle: photo slot with newspaper-halftone feel */
+.player-card .photo-slot {
+  background:
+    /* subtle halftone dot pattern mimicking newsprint */
+    radial-gradient(
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1.2px
+    ),
+    linear-gradient(
+      180deg,
+      var(--card-paper) 0%,
+      var(--card-interior) 100%
+    );
+  background-size: 4px 4px, 100% 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0;
+  min-height: 80px;
+}
+
+.player-card .photo-slot .silhouette {
+  font-size: 52px;
+  line-height: 1;
+  opacity: 0.3;
+}
+
+/* Bottom: script player name + stats */
+.player-card .card-bottom {
+  background: var(--card-paper);
+  border-top: 2px solid var(--rule);
+  padding: 10px 14px 12px;
 }
 
 .player-card .name {
-  color: var(--scoreboard-digit);
-  font-size: 10px;
+  font-family: "Yellowtail", "Brush Script MT", cursive;
+  font-size: 26px;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 8px;
+  transform: rotate(-1deg);
 }
 
 .player-card .stats {
-  display: flex;
-  justify-content: space-between;
-  color: #ccc;
-  font-size: 9px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px 14px;
+  font-family: "Roboto Slab", serif;
+  font-size: 11px;
 }
+
+.player-card .stats .stat-label {
+  color: var(--team-red);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.player-card .stats .stat-value {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  text-align: right;
+  letter-spacing: 1px;
+}
+
+.player-card:hover .frame-card {
+  transform: translate(1px, 1px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Placeholder banner                                                  */
+/* ------------------------------------------------------------------ */
+
+.placeholder-banner {
+  background: var(--team-gold);
+  color: var(--ink);
+  padding: 10px 14px;
+  text-align: center;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  border: 2px solid var(--rule);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer                                                              */
+/* ------------------------------------------------------------------ */
 
 .attribution {
   text-align: center;
-  font-size: 8px;
-  color: rgba(255, 255, 255, 0.6);
-  padding: 20px;
-  margin-top: 24px;
+  padding: 24px 20px 18px;
+  margin-top: 18px;
 }
 
-.placeholder-banner {
-  background: #ffb200;
-  color: #000;
-  padding: 12px;
-  text-align: center;
-  font-size: 10px;
-  border: 4px solid #000;
+.footer-stamp {
+  display: inline-block;
+  background: var(--card-paper);
+  color: var(--ink);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 14px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border: 2px solid var(--rule);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.attribution .fine {
+  display: block;
+  margin-top: 14px;
+  font-family: "Roboto Slab", serif;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.5px;
+  font-style: italic;
 }

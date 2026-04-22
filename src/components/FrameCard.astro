@@ -1,0 +1,19 @@
+---
+// The universal 1971 Topps card frame. Thick black border around a
+// cream interior with subtle paper grain. Every site panel, the header,
+// and the scoreboard use this for a consistent card-collector feel.
+
+interface Props {
+  class?: string;
+  tight?: boolean;
+}
+
+const { class: className = "", tight = false } = Astro.props;
+const outerClass = ["frame-card", tight ? "tight" : "", className].filter(Boolean).join(" ");
+---
+
+<div class={outerClass}>
+  <div class="frame-card-inner">
+    <slot />
+  </div>
+</div>
